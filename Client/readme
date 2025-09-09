@@ -1,0 +1,12 @@
+use:
+nc -l 8080 
+to kickstart listening server on a dedicated port.
+
+Some nc implementations (like GNU netcat) support -k to keep listening after a client disconnects:
+nc -lk 8080
+-l = listen
+-k = keep listening after client disconnects
+But even with -k, each session is still one at a time — it doesn’t multiplex like a real server.
+
+If you want multiple clients at once, you need something like:
+socat TCP-LISTEN:8080,reuseaddr,fork

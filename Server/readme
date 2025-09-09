@@ -1,0 +1,26 @@
+its a listener server code 
+use:
+nc localhost 8080
+to send input to listener 
+
+to send a file over TCP
+On receiver:
+nc -l 8080 > received.txt
+On sender:
+nc host.example.com 8080 < myfile.txt
+
+scan ports:
+nc -zv host.example.com 20-1000
+
+Examples: 
+send length=5 (0x00 0x00 0x00 0x05), command=0x01, payload="hello"
+printf "\x05\x00\x00\x00\x01hello" | nc 127.0.0.1 8080
+
+$ nc 127.0.0.1 8080
+GET /hello
+Header: test
+
+POST /reverse
+Header: foo
+
+This is my payload
